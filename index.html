@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Éclat Threads – Elegant Clothing Line</title>
+<style>
+/* ===== Base Styling ===== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(to bottom right, #fff8fa, #ffeef3);
+  overflow-x: hidden;
+  color: #3a3a3a;
+}
+
+/* ===== Navbar ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2em 2em;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(255, 192, 203, 0.2);
+}
+nav h1 {
+  color: #ff7fa8;
+  font-size: 1.6em;
+  letter-spacing: 1px;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5em;
+  margin: 0;
+}
+nav li a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+nav li a:hover {
+  color: #ff7fa8;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8em 1em 5em;
+}
+.hero h2 {
+  font-size: 2.5em;
+  color: #ff7fa8;
+  margin-bottom: 0.3em;
+  animation: fadeIn 2s ease;
+}
+.hero p {
+  font-size: 1.1em;
+  color: #555;
+  max-width: 600px;
+  line-height: 1.6;
+  animation: fadeInUp 2.5s ease;
+}
+.hero button {
+  background-color: #ff9ebe;
+  color: white;
+  border: none;
+  padding: 0.8em 1.8em;
+  border-radius: 20px;
+  font-size: 1em;
+  margin-top: 1.5em;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+.hero button:hover {
+  background-color: #ff7fa8;
+  transform: translateY(-2px);
+}
+
+/* ===== Products ===== */
+.products {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2em;
+  padding: 3em 1em;
+}
+.card {
+  background: #ffffffcc;
+  border-radius: 20px;
+  padding: 2em;
+  width: 220px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(255, 182, 193, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(255, 182, 193, 0.4);
+}
+.card .emoji {
+  font-size: 3em;
+  animation: floatEmoji 3s ease-in-out infinite;
+}
+.card h3 {
+  margin: 0.8em 0 0.2em;
+  color: #ff7fa8;
+}
+.card p {
+  color: #777;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 2em;
+  color: #777;
+  font-size: 0.9em;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floatEmoji {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ===== Floating Doodles ===== */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Doodles Canvas -->
+<canvas id="doodles"></canvas>
+
+<!-- Navbar -->
+<nav>
+  <h1>Éclat Threads</h1>
+  <ul>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <h2>Discover Elegance in Every Thread</h2>
+  <p>Welcome to Éclat Threads – where comfort meets luxury.  
+  Our minimal, elegant pieces are designed for those who value effortless beauty and timeless style.</p>
+  <button onclick="scrollToProducts()">Shop Now</button>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+  <div class="card">
+    <div class="emoji">👗</div>
+    <h3>Floral Dress</h3>
+    <p>₹999</p>
+  </div>
+  <div class="card">
+    <div class="emoji">👕</div>
+    <h3>Classic Tee</h3>
+    <p>₹599</p>
+  </div>
+  <div class="card">
+    <div class="emoji">👚</div>
+    <h3>Summer Top</h3>
+    <p>₹799</p>
+  </div>
+  <div class="card">
+    <div class="emoji">🧥</div>
+    <h3>Soft Blazer</h3>
+    <p>₹1299</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+  <p>© 2025 Éclat Threads | Designed with 💗 for minimal elegance</p>
+</footer>
+
+<!-- JavaScript for Interactions and Doodles -->
+<script>
+function scrollToProducts() {
+  document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+}
+
+/* Floating Doodles (Hearts + Sparkles) */
+const canvas = document.getElementById("doodles");
+const ctx = canvas.getContext("2d");
+let doodles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function createDoodle(x, y, type) {
+  doodles.push({
+    x, y,
+    size: Math.random() * 8 + 4,
+    alpha: 1,
+    type,
+    vy: Math.random() * -1.5 - 0.5,
+  });
+}
+
+canvas.addEventListener("click", e => {
+  const types = ["heart", "sparkle"];
+  createDoodle(e.clientX, e.clientY, types[Math.floor(Math.random()*2)]);
+});
+
+setInterval(() => {
+  const x = Math.random() * canvas.width;
+  const y = canvas.height + 10;
+  const types = ["heart", "sparkle"];
+  createDoodle(x, y, types[Math.floor(Math.random()*2)]);
+}, 400);
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  doodles.forEach((d, i) => {
+    ctx.save();
+    ctx.globalAlpha = d.alpha;
+    if (d.type === "heart") {
+      ctx.fillStyle = "#ff9ebe";
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.bezierCurveTo(d.x - d.size, d.y - d.size, d.x - d.size * 1.5, d.y + d.size / 3, d.x, d.y + d.size);
+      ctx.bezierCurveTo(d.x + d.size * 1.5, d.y + d.size / 3, d.x + d.size, d.y - d.size, d.x, d.y);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = "#ffd6e0";
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.size / 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+    d.y += d.vy;
+    d.alpha -= 0.008;
+    if (d.alpha <= 0) doodles.splice(i, 1);
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
